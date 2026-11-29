@@ -1,0 +1,2 @@
+Model,Backend,Accuracy (%),Accuracy Drop (%),Model Size (MB),Compression Ratio,Mean Batch Latency (ms),Mean Sample Latency (ms),Throughput (samples/s),Quantized Layers,Unquantized Conv Layers
+Dynamic Quantization (INT8),qnnpack,90.15,0.01,3.7565,1.03,124.3671,0.9716,1029.21,"fc1._packed_params, fc2._packed_params","conv1, conv2, conv3, conv4 (FP32)"

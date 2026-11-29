@@ -1,0 +1,56 @@
+{
+  "opset_version": 14,
+  "onnx_path": "lab08/checkpoints/baseline_fp32.onnx",
+  "onnx_size_mb": 3.8622,
+  "numerical_equivalence": {
+    "max_abs_diff": 7.62939453125e-06,
+    "mean_abs_diff": 1.5237659454214736e-06,
+    "within_tolerance": true,
+    "all_close": true,
+    "tolerance_threshold": 0.0001,
+    "sample_pytorch_logits": [
+      -5.284679412841797,
+      -10.681013107299805,
+      -8.799562454223633,
+      -4.901090145111084,
+      -9.720419883728027
+    ],
+    "sample_onnx_logits": [
+      -5.284682750701904,
+      -10.68101692199707,
+      -8.799565315246582,
+      -4.901091575622559,
+      -9.720420837402344
+    ]
+  },
+  "pytorch_benchmarks": {
+    "accuracy": 90.16,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 124.4945,
+      "std_batch_latency_ms": 8.4024,
+      "p50_batch_latency_ms": 123.0191,
+      "p95_batch_latency_ms": 141.6739,
+      "p99_batch_latency_ms": 150.8029,
+      "mean_sample_latency_ms": 0.9726,
+      "throughput_samples_per_sec": 1028.16
+    }
+  },
+  "onnx_runtime_benchmarks": {
+    "accuracy": 90.16,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 372.7013,
+      "std_batch_latency_ms": 39.495,
+      "p50_batch_latency_ms": 360.2066,
+      "p95_batch_latency_ms": 444.7861,
+      "p99_batch_latency_ms": 521.5889,
+      "mean_sample_latency_ms": 2.9117,
+      "throughput_samples_per_sec": 343.44
+    }
+  },
+  "quantized_onnx_experiment": {
+    "status": "skipped_or_failed",
+    "error": "[ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name '/conv1/Conv_quant'"
+  }
+}

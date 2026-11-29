@@ -1,0 +1,2 @@
+Model,Backend,Calibration Samples,Accuracy (%),Accuracy Drop (%),Model Size (MB),Compression Ratio,Mean Batch Latency (ms),Mean Sample Latency (ms),Throughput (samples/s),Fused & Quantized Layers
+Static Quantization (INT8),qnnpack,500,90.09,0.07,0.9759,3.96,189.8806,1.4834,674.11,"conv1+relu1, conv2+relu2, conv3+relu3, conv4+relu4, fc1+relu_fc, fc2"

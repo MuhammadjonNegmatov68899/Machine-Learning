@@ -1,0 +1,41 @@
+{
+  "milestone": "Lab 8 Task 6 - Individual Project Milestone",
+  "data_pipeline_source": "lab04",
+  "pipeline_components": {
+    "dataset.py": {
+      "path": "lab04/src/dataset.py",
+      "exists": true,
+      "sha256": "e95fbe6b425ebd3ee2d2bdf7da8168f8f15d51b27791bbfc0ee559c487e2c441"
+    },
+    "validation.py": {
+      "path": "lab04/src/validation.py",
+      "exists": true,
+      "sha256": "88288aec882d483b04b71f55fec53db2f12d4fc5840cf4bbefe540b4c0415fc4"
+    },
+    "preprocessing.py": {
+      "path": "lab04/src/preprocessing.py",
+      "exists": true,
+      "sha256": "de911ebe0b5511d7f635c7552e55f41cb3e07a5542faaa1719ee7ca2056fe9ba"
+    },
+    "feature_engineering.py": {
+      "path": "lab04/src/feature_engineering.py",
+      "exists": true,
+      "sha256": "37346322612eea75660af715046a68bab2f4ab9c2aa51aab9365d27625f00410"
+    },
+    "run_pipeline.py": {
+      "path": "lab04/run_pipeline.py",
+      "exists": true,
+      "sha256": "6b25bbc97a30acd6ad507e8b9941396e81173a98347420b00830a4afab26c759"
+    },
+    "config.yaml": {
+      "path": "lab04/config.yaml",
+      "exists": true,
+      "sha256": "1f1941d63423c3c3a388874e097ec12895c4cad373abac690482e5cd1a47ec83"
+    }
+  },
+  "exported_artifacts": {
+    "baseline_model": "lab08/milestone/baseline_model.joblib",
+    "preprocessor": "lab08/milestone/preprocessor.joblib",
+    "metrics_json": "lab08/milestone/metrics.json"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "1. Baseline (FP32)": {
+    "execution_engine": "PyTorch Native ATen (CPU)",
+    "accuracy": 90.16,
+    "accuracy_diff_vs_baseline": 0.0,
+    "serialized_checkpoint_size_mb": 3.8648,
+    "size_mb": 3.8648,
+    "compression_ratio": 1.0,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 120.7052,
+      "std_batch_latency_ms": 2.7255,
+      "p50_batch_latency_ms": 120.4291,
+      "p95_batch_latency_ms": 126.1376,
+      "p99_batch_latency_ms": 127.0407,
+      "mean_sample_latency_ms": 0.943,
+      "throughput_samples_per_sec": 1060.43
+    }
+  },
+  "2. Pruned (Structured 25% FP32)": {
+    "execution_engine": "PyTorch Native ATen (CPU)",
+    "accuracy": 86.03,
+    "accuracy_diff_vs_baseline": -4.13,
+    "serialized_checkpoint_size_mb": 2.2058,
+    "size_mb": 2.2058,
+    "compression_ratio": 1.75,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 78.3815,
+      "std_batch_latency_ms": 2.2266,
+      "p50_batch_latency_ms": 77.7874,
+      "p95_batch_latency_ms": 82.4504,
+      "p99_batch_latency_ms": 82.5683,
+      "mean_sample_latency_ms": 0.6124,
+      "throughput_samples_per_sec": 1633.04
+    }
+  },
+  "3. Distilled (Student FP32)": {
+    "execution_engine": "PyTorch Native ATen (CPU)",
+    "accuracy": 84.74,
+    "accuracy_diff_vs_baseline": -5.42,
+    "serialized_checkpoint_size_mb": 0.3917,
+    "size_mb": 0.3917,
+    "compression_ratio": 9.87,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 16.398,
+      "std_batch_latency_ms": 0.588,
+      "p50_batch_latency_ms": 16.3892,
+      "p95_batch_latency_ms": 17.3736,
+      "p99_batch_latency_ms": 17.511,
+      "mean_sample_latency_ms": 0.1281,
+      "throughput_samples_per_sec": 7805.84
+    }
+  },
+  "4. Dynamic Quantization (INT8)": {
+    "execution_engine": "PyTorch QNNPACK (CPU)",
+    "accuracy": 90.15,
+    "accuracy_diff_vs_baseline": -0.01,
+    "serialized_checkpoint_size_mb": 3.757,
+    "size_mb": 3.757,
+    "compression_ratio": 1.03,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 124.538,
+      "std_batch_latency_ms": 2.3858,
+      "p50_batch_latency_ms": 123.5107,
+      "p95_batch_latency_ms": 128.4935,
+      "p99_batch_latency_ms": 129.7409,
+      "mean_sample_latency_ms": 0.973,
+      "throughput_samples_per_sec": 1027.8
+    }
+  },
+  "5. Static Quantization (INT8)": {
+    "execution_engine": "PyTorch QNNPACK (CPU)",
+    "accuracy": 90.09,
+    "accuracy_diff_vs_baseline": -0.07,
+    "serialized_checkpoint_size_mb": 0.9766,
+    "size_mb": 0.9766,
+    "compression_ratio": 3.96,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 191.2984,
+      "std_batch_latency_ms": 1.0945,
+      "p50_batch_latency_ms": 191.1063,
+      "p95_batch_latency_ms": 192.9288,
+      "p99_batch_latency_ms": 194.8446,
+      "mean_sample_latency_ms": 1.4945,
+      "throughput_samples_per_sec": 669.11
+    }
+  },
+  "6. Pruned + Quantization (INT8)": {
+    "execution_engine": "PyTorch QNNPACK (CPU)",
+    "accuracy": 86.12,
+    "accuracy_diff_vs_baseline": -4.04,
+    "serialized_checkpoint_size_mb": 0.5614,
+    "size_mb": 0.5614,
+    "compression_ratio": 6.88,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 108.8371,
+      "std_batch_latency_ms": 0.9725,
+      "p50_batch_latency_ms": 108.8742,
+      "p95_batch_latency_ms": 110.3369,
+      "p99_batch_latency_ms": 111.6507,
+      "mean_sample_latency_ms": 0.8503,
+      "throughput_samples_per_sec": 1176.07
+    }
+  },
+  "7. Distilled + Quantization (INT8)": {
+    "execution_engine": "PyTorch QNNPACK (CPU)",
+    "accuracy": 84.68,
+    "accuracy_diff_vs_baseline": -5.48,
+    "serialized_checkpoint_size_mb": 0.1057,
+    "size_mb": 0.1057,
+    "compression_ratio": 36.56,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 11.492,
+      "std_batch_latency_ms": 0.5057,
+      "p50_batch_latency_ms": 11.3452,
+      "p95_batch_latency_ms": 11.9705,
+      "p99_batch_latency_ms": 13.4811,
+      "mean_sample_latency_ms": 0.0898,
+      "throughput_samples_per_sec": 11138.19
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "backend": "qnnpack",
+  "calibration": {
+    "samples_count": 500,
+    "stratified_class_counts": {
+      "0": 50,
+      "1": 50,
+      "2": 50,
+      "3": 50,
+      "4": 50,
+      "5": 50,
+      "6": 50,
+      "7": 50,
+      "8": 50,
+      "9": 50
+    },
+    "procedure": "Fused Conv+ReLU and Linear+ReLU, HistogramObserver activation collection over 500 stratified training images, convert to INT8 via qnnpack.",
+    "theoretical_justification": "The calibration subset must represent the real data distribution because post-training static quantization relies on activation observers (HistogramObserver/MinMaxObserver) to establish fixed numeric scale (S) and zero-point (Z) parameters for intermediate activations across every layer. If the calibration subset is biased or unrepresentative (e.g. missing high-contrast clothing classes or texture extremes), the estimated dynamic range [x_min, x_max] will either underestimate true activation magnitudes\u2014causing catastrophic clipping saturation on unseen data\u2014or overestimate them due to atypical outlier spikes\u2014dilating scale factors and wasting discrete 8-bit quantization bins. Stratified balanced sampling across all 10 classes guarantees identical marginal distributions P(X) and conditional distributions P(X|Y), preserving representation fidelity and preventing accuracy degradation."
+  },
+  "baseline": {
+    "accuracy": 90.16,
+    "size_mb": 3.8649,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 157.3708,
+      "std_batch_latency_ms": 34.276,
+      "p50_batch_latency_ms": 150.9334,
+      "p95_batch_latency_ms": 205.0129,
+      "p99_batch_latency_ms": 257.5731,
+      "mean_sample_latency_ms": 1.2295,
+      "throughput_samples_per_sec": 813.37
+    }
+  },
+  "static_quantized": {
+    "accuracy": 90.09,
+    "size_mb": 0.9759,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 189.8806,
+      "std_batch_latency_ms": 15.2992,
+      "p50_batch_latency_ms": 184.3341,
+      "p95_batch_latency_ms": 223.3266,
+      "p99_batch_latency_ms": 239.2685,
+      "mean_sample_latency_ms": 1.4834,
+      "throughput_samples_per_sec": 674.11
+    },
+    "checkpoint": "lab08/checkpoints/baseline_static_int8.pt"
+  },
+  "inspection": {
+    "total_parameters": 1011866,
+    "quantized_parameters": 1011866,
+    "unquantized_parameters": 0,
+    "quantized_parameter_percent": 100.0,
+    "quantized_layers_count": 8,
+    "unquantized_layers_count": 9,
+    "quantized_layers": [
+      {
+        "name": "conv1",
+        "type": "ConvReLU2d",
+        "full_type": "<class 'torch.ao.nn.intrinsic.quantized.modules.conv_relu.ConvReLU2d'>",
+        "params": 640,
+        "is_quantized": true
+      },
+      {
+        "name": "conv2",
+        "type": "ConvReLU2d",
+        "full_type": "<class 'torch.ao.nn.intrinsic.quantized.modules.conv_relu.ConvReLU2d'>",
+        "params": 73856,
+        "is_quantized": true
+      },
+      {
+        "name": "conv3",
+        "type": "ConvReLU2d",
+        "full_type": "<class 'torch.ao.nn.intrinsic.quantized.modules.conv_relu.ConvReLU2d'>",
+        "params": 276720,
+        "is_quantized": true
+      },
+      {
+        "name": "conv4",
+        "type": "ConvReLU2d",
+        "full_type": "<class 'torch.ao.nn.intrinsic.quantized.modules.conv_relu.ConvReLU2d'>",
+        "params": 622368,
+        "is_quantized": true
+      },
+      {
+        "name": "fc1._packed_params",
+        "type": "LinearPackedParams",
+        "full_type": "<class 'torch.ao.nn.quantized.modules.linear.LinearPackedParams'>",
+        "params": 36992,
+        "is_quantized": true
+      },
+      {
+        "name": "fc2._packed_params",
+        "type": "LinearPackedParams",
+        "full_type": "<class 'torch.ao.nn.quantized.modules.linear.LinearPackedParams'>",
+        "params": 1290,
+        "is_quantized": true
+      },
+      {
+        "name": "quant",
+        "type": "Quantize",
+        "full_type": "<class 'torch.ao.nn.quantized.modules.Quantize'>",
+        "params": 0,
+        "is_quantized": true
+      },
+      {
+        "name": "dequant",
+        "type": "DeQuantize",
+        "full_type": "<class 'torch.ao.nn.quantized.modules.DeQuantize'>",
+        "params": 0,
+        "is_quantized": true
+      }
+    ],
+    "unquantized_layers": [
+      {
+        "name": "relu1",
+        "type": "Identity",
+        "full_type": "<class 'torch.nn.modules.linear.Identity'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "relu2",
+        "type": "Identity",
+        "full_type": "<class 'torch.nn.modules.linear.Identity'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "pool1",
+        "type": "MaxPool2d",
+        "full_type": "<class 'torch.nn.modules.pooling.MaxPool2d'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "relu3",
+        "type": "Identity",
+        "full_type": "<class 'torch.nn.modules.linear.Identity'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "relu4",
+        "type": "Identity",
+        "full_type": "<class 'torch.nn.modules.linear.Identity'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "pool2",
+        "type": "MaxPool2d",
+        "full_type": "<class 'torch.nn.modules.pooling.MaxPool2d'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "pool3",
+        "type": "AdaptiveAvgPool2d",
+        "full_type": "<class 'torch.nn.modules.pooling.AdaptiveAvgPool2d'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "full_type": "<class 'torch.nn.modules.flatten.Flatten'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "relu_fc",
+        "type": "Identity",
+        "full_type": "<class 'torch.nn.modules.linear.Identity'>",
+        "params": 0,
+        "is_quantized": false
+      }
+    ],
+    "conv2d_quantized": true,
+    "linear_quantized": true
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "project_name": "UCI Adult Income Prediction (Lab 4 Milestone)",
+  "model_name": "LogisticRegression (Baseline without derived features)",
+  "evaluation_dataset": "Untouched Test Set (30% stratified)",
+  "total_test_samples": 14653,
+  "lab04_provenance": {
+    "source_raw_data": "lab04/data/raw/adult_raw.parquet",
+    "source_pipeline_files": [
+      "lab04/src/dataset.py",
+      "lab04/src/preprocessing.py",
+      "lab04/src/validation.py",
+      "lab04/run_pipeline.py"
+    ],
+    "source_config": "lab04/config.yaml",
+    "original_lab04_comparison_csv": "lab04/results/model_comparison.csv",
+    "exact_metric_match": true,
+    "status_in_lab04": {
+      "pipeline": "Present and fully functional in lab04/src",
+      "preprocessor_in_lab04": "Present as lab04/results/preprocessor.joblib (16-feature transformer)",
+      "baseline_model_in_lab04": "Missing in lab04/results/ (not serialized in Lab 4)",
+      "metrics_json_in_lab04": "Missing in lab04/results/ (metrics were saved as CSV/MD)"
+    },
+    "derivation_method": "Regenerated in lab08/milestone/ by executing the authentic, untouched lab04 data pipeline with exact config parameters (random_state=42, solver='lbfgs', max_iter=1000). Produces identical test metrics matching lab04/results/model_comparison.csv down to the 4th decimal place."
+  },
+  "metrics": {
+    "accuracy": 0.854,
+    "f1_score": 0.6601,
+    "precision": 0.7448,
+    "recall": 0.5927,
+    "roc_auc": 0.9058
+  },
+  "classification_report": {
+    "0": {
+      "precision": 0.8796257270504931,
+      "recall": 0.9361263120122006,
+      "f1-score": 0.9069969578444155,
+      "support": 11147.0
+    },
+    "1": {
+      "precision": 0.7448028673835125,
+      "recall": 0.5926982316029663,
+      "f1-score": 0.6601016518424396,
+      "support": 3506.0
+    },
+    "accuracy": 0.8539548215382515,
+    "macro avg": {
+      "precision": 0.8122142972170028,
+      "recall": 0.7644122718075834,
+      "f1-score": 0.7835493048434276,
+      "support": 14653.0
+    },
+    "weighted avg": {
+      "precision": 0.8473668758942497,
+      "recall": 0.8539548215382515,
+      "f1-score": 0.8479227107385036,
+      "support": 14653.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      10435,
+      712
+    ],
+    [
+      1428,
+      2078
+    ]
+  ],
+  "hyperparameters": {
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "input_features": {
+    "numerical": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ],
+    "categorical": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country"
+    ],
+    "total_raw_features": 14,
+    "transformed_features_count": 105
+  },
+  "artifacts": {
+    "model_path": "lab08/milestone/baseline_model.joblib",
+    "model_sha256": "5eff22ec02128a49158a472a543f4393351428b72e307bb8000bf8dadab18f56",
+    "preprocessor_path": "lab08/milestone/preprocessor.joblib",
+    "preprocessor_sha256": "48c2c6916fa17709ada58c898652dfa4304f543d20d86bd71a45ac2ee3b4b238"
+  }
+}

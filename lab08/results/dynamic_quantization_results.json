@@ -1,0 +1,151 @@
+{
+  "backend": "qnnpack",
+  "baseline": {
+    "accuracy": 90.16,
+    "size_mb": 3.8648,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 130.0789,
+      "std_batch_latency_ms": 12.0044,
+      "p50_batch_latency_ms": 126.2759,
+      "p95_batch_latency_ms": 153.0847,
+      "p99_batch_latency_ms": 164.2838,
+      "mean_sample_latency_ms": 1.0162,
+      "throughput_samples_per_sec": 984.02
+    }
+  },
+  "dynamic_quantized": {
+    "accuracy": 90.15,
+    "size_mb": 3.7565,
+    "latency": {
+      "batch_size": 128,
+      "mean_batch_latency_ms": 124.3671,
+      "std_batch_latency_ms": 9.7436,
+      "p50_batch_latency_ms": 121.0311,
+      "p95_batch_latency_ms": 145.2588,
+      "p99_batch_latency_ms": 156.0835,
+      "mean_sample_latency_ms": 0.9716,
+      "throughput_samples_per_sec": 1029.21
+    },
+    "checkpoint": "lab08/checkpoints/baseline_dynamic_int8.pt"
+  },
+  "inspection": {
+    "total_parameters": 1011866,
+    "quantized_parameters": 38282,
+    "unquantized_parameters": 973584,
+    "quantized_parameter_percent": 3.78,
+    "quantized_layers_count": 2,
+    "unquantized_layers_count": 13,
+    "quantized_layers": [
+      {
+        "name": "fc1._packed_params",
+        "type": "LinearPackedParams",
+        "full_type": "<class 'torch.ao.nn.quantized.modules.linear.LinearPackedParams'>",
+        "params": 36992,
+        "is_quantized": true
+      },
+      {
+        "name": "fc2._packed_params",
+        "type": "LinearPackedParams",
+        "full_type": "<class 'torch.ao.nn.quantized.modules.linear.LinearPackedParams'>",
+        "params": 1290,
+        "is_quantized": true
+      }
+    ],
+    "unquantized_layers": [
+      {
+        "name": "conv1",
+        "type": "Conv2d",
+        "full_type": "<class 'torch.nn.modules.conv.Conv2d'>",
+        "params": 640,
+        "is_quantized": false
+      },
+      {
+        "name": "relu1",
+        "type": "ReLU",
+        "full_type": "<class 'torch.nn.modules.activation.ReLU'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "conv2",
+        "type": "Conv2d",
+        "full_type": "<class 'torch.nn.modules.conv.Conv2d'>",
+        "params": 73856,
+        "is_quantized": false
+      },
+      {
+        "name": "relu2",
+        "type": "ReLU",
+        "full_type": "<class 'torch.nn.modules.activation.ReLU'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "pool1",
+        "type": "MaxPool2d",
+        "full_type": "<class 'torch.nn.modules.pooling.MaxPool2d'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "conv3",
+        "type": "Conv2d",
+        "full_type": "<class 'torch.nn.modules.conv.Conv2d'>",
+        "params": 276720,
+        "is_quantized": false
+      },
+      {
+        "name": "relu3",
+        "type": "ReLU",
+        "full_type": "<class 'torch.nn.modules.activation.ReLU'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "conv4",
+        "type": "Conv2d",
+        "full_type": "<class 'torch.nn.modules.conv.Conv2d'>",
+        "params": 622368,
+        "is_quantized": false
+      },
+      {
+        "name": "relu4",
+        "type": "ReLU",
+        "full_type": "<class 'torch.nn.modules.activation.ReLU'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "pool2",
+        "type": "MaxPool2d",
+        "full_type": "<class 'torch.nn.modules.pooling.MaxPool2d'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "pool3",
+        "type": "AdaptiveAvgPool2d",
+        "full_type": "<class 'torch.nn.modules.pooling.AdaptiveAvgPool2d'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "full_type": "<class 'torch.nn.modules.flatten.Flatten'>",
+        "params": 0,
+        "is_quantized": false
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "full_type": "<class 'torch.nn.modules.activation.ReLU'>",
+        "params": 0,
+        "is_quantized": false
+      }
+    ],
+    "conv2d_quantized": false,
+    "linear_quantized": true
+  }
+}
