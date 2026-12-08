@@ -16,7 +16,6 @@ if str(REPO_ROOT) not in sys.path:
 from lab10.src.config import (  # noqa: E402
     LAB08_REFERENCE_ACCURACY,
     REGRESSION_SAMPLE_COUNT,
-    REGRESSION_SAMPLE_SEED,
     REGRESSION_THRESHOLD,
     RESULTS_DIR,
 )
@@ -50,7 +49,6 @@ def run_regression(
         "accuracy": round(accuracy, 6),
         "laboratory_reference_accuracy": LAB08_REFERENCE_ACCURACY,
         "regression_threshold": REGRESSION_THRESHOLD,
-        "seed": REGRESSION_SAMPLE_SEED,
         "test_indices": [0, total - 1],
         "split": "official Fashion-MNIST test split (train=False)",
         "pass": bool(accuracy >= REGRESSION_THRESHOLD),

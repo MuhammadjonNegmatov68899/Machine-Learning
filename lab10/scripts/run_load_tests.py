@@ -147,6 +147,23 @@ def _write_report(rows: list[dict[str, Any]], summary: dict[str, Any]) -> None:
             f"{row.get('p50_ms', 'n/a')} | {row.get('p95_ms', 'n/a')} | {row.get('p99_ms', 'n/a')} |"
         )
 
+    single_row = next((row for row in rows if row["users"] == 1 and "p50_ms" in row), None)
+    ten_row = next((row for row in rows if row["users"] == 10 and "p50_ms" in row), None)
+    if single_row and ten_row:
+        relation = "higher" if single_row["p50_ms"] > ten_row["p50_ms"] else "not higher"
+        lines.extend(
+            [
+                "",
+                f"The 1-user p50 ({single_row['p50_ms']:.1f} ms) is {relation} than "
+                f"the 10-user p50 ({ten_row['p50_ms']:.1f} ms). This is reported as "
+                "an observation, not a measured causal effect. Possible causes "
+                "include connection/thread-pool warm-up, CPU scheduling, "
+                "operating-system noise and short-run sampling variability; this "
+                "run did not instrument them. Locust `wait_time` controls request "
+                "pacing and is not part of the measured HTTP response time.",
+            ]
+        )
+
     offline = summary.get("offline_reference", {})
     if offline:
         lines.extend(

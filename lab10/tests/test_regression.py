@@ -7,7 +7,6 @@ import pytest
 from lab10.src.config import (
     LAB08_REFERENCE_ACCURACY,
     REGRESSION_SAMPLE_COUNT,
-    REGRESSION_SAMPLE_SEED,
     REGRESSION_THRESHOLD,
 )
 from lab10.src.data import load_fmnist_split
@@ -27,7 +26,6 @@ def regression_result(model_artifact):
 def test_threshold_uses_absolute_accuracy_units():
     assert LAB08_REFERENCE_ACCURACY == pytest.approx(0.9016)
     assert REGRESSION_THRESHOLD == pytest.approx(0.8816)
-    assert REGRESSION_SAMPLE_SEED == 42
 
 
 def test_regression_uses_exactly_one_thousand_test_images(regression_result):

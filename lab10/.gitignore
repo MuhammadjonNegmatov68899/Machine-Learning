@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.DS_Store
+__MACOSX/
 data/
 
 # Generated load-test byproducts. Aggregated evidence lives in

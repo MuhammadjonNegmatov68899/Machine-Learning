@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T14:40:04.545347+00:00",
+  "generated_at": "2026-12-08T16:09:14.183969+00:00",
   "method": "Population Stability Index (PSI)",
   "psi_formula": "sum_i (P_i - Q_i) * ln(P_i / Q_i), epsilon-clipped and renormalized",
   "threshold": 0.2,
@@ -201,28 +201,97 @@
         0.0
       ],
       "description": "Normalized pixel values multiplied by 0.5 (simulated contrast loss)."
+    },
+    {
+      "timestamp": "2026-12-04T09:00:00+00:00",
+      "event": "drift_evaluation",
+      "window_id": "brightness_shift_-0.5_clipped",
+      "n_images": 500,
+      "psi": 10.255182,
+      "threshold": 0.2,
+      "alert": true,
+      "input_mean": -0.311491,
+      "input_std": 0.880082,
+      "reference_mean": 0.00011498,
+      "reference_std": 1.00006873,
+      "pixel_histogram": [
+        0.54874745,
+        0.01058418,
+        0.01109439,
+        0.01153061,
+        0.01217602,
+        0.01221429,
+        0.01295153,
+        0.0136301,
+        0.01455867,
+        0.01420663,
+        0.01418112,
+        0.01371939,
+        0.01484949,
+        0.01600765,
+        0.01810204,
+        0.01915306,
+        0.02092602,
+        0.0248801,
+        0.02666582,
+        0.03053571,
+        0.03206378,
+        0.03185204,
+        0.0303648,
+        0.02218622,
+        0.01084439,
+        0.01197449,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "description": "Normalized pixel values shifted by -0.5 and clipped to the serving range (simulated sensor darkening with saturation)."
     }
   ],
   "alerts_detected": [
     "brightness_shift_+0.5",
-    "contrast_reduction_x0.5"
+    "contrast_reduction_x0.5",
+    "brightness_shift_-0.5_clipped"
   ],
   "daily_alert_sequence": {
     "days": [
-      "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "source_windows": [
+      "brightness_shift_+0.5",
+      "contrast_reduction_x0.5",
+      "brightness_shift_-0.5_clipped"
+    ],
+    "observed_psi": [
+      10.202007,
+      11.634745,
+      10.255182
     ],
     "alerts": [
       true,
       true,
       true
     ],
+    "alerts_derived_from_records": true,
+    "consecutive_alert_days": true,
     "required_consecutive_days": 3,
     "retraining_recommended": true,
     "automatic_retraining": false,
     "requires_human_approval": true,
-    "comment": "Three simulated consecutive days with PSI above threshold."
+    "comment": "The three consecutive alert flags are derived from the measured PSI records for the brightness increase, contrast reduction and brightness decrease windows; the unmodified baseline is not part of this sequence."
   },
   "accuracy_drop_policy": {
     "interpretation": "relative drop from the verified Lab 8 baseline accuracy",

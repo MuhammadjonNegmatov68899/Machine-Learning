@@ -4,7 +4,6 @@
   "accuracy": 0.917,
   "laboratory_reference_accuracy": 0.9016,
   "regression_threshold": 0.8815999999999999,
-  "seed": 42,
   "test_indices": [
     0,
     999

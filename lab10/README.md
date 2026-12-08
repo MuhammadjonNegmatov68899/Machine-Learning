@@ -49,7 +49,7 @@ POST /predict ─────────►│ FastAPI + Pydantic validation   
 
 Fashion-MNIST train ──► fixed PSI reference ──┐
                                               ├──► PSI ──► alert if PSI > 0.2
-incoming image window ──► fixed histogram ────┘            │
+saved/simulated window ──► fixed histogram ───┘            │
                                                            ▼
                                               lab10/logs/monitoring.jsonl
 ```
@@ -57,6 +57,10 @@ incoming image window ──► fixed histogram ────┘            │
 Online latency includes HTTP parsing, JSON serialization, Pydantic validation,
 thread-pool dispatch and request logging; it is therefore not identical to the
 offline inference numbers measured in Lab 9.
+
+The drift branch is a separate batch pipeline: request telemetry is written by
+the API, but PSI evaluation is triggered by `scripts/simulate_drift.py`, not by
+every live request.
 
 ---
 
@@ -201,7 +205,7 @@ handler maps FastAPI's default 422 to the required 400.
 Measured result at the time of writing:
 
 ```text
-43 passed, 2 warnings in 2.38s
+43 passed, 2 warnings
 ```
 
 Coverage:
@@ -232,7 +236,7 @@ Output (`results/regression_results.json`):
 
 | Field | Value |
 | --- | --- |
-| Test images | 1,000 (test indices 0–999, seed 42) |
+| Test images | 1,000 (fixed test indices 0–999) |
 | Correct | 917 |
 | Measured accuracy | 0.9170 |
 | Lab 8 reference accuracy | 0.9016 |
@@ -311,9 +315,25 @@ Measured:
 | In-distribution (500 test images) | 0.0019 | No |
 | Brightness shift `+0.5` | 10.2020 | **Yes** |
 | Contrast reduction `×0.5` | 11.6347 | **Yes** |
+| Brightness shift `-0.5`, clipped to range | 10.2552 | **Yes** |
+
+The three shifted windows above are evaluated on three consecutive simulated
+dates (2–4 December 2026). The daily alert sequence is derived directly from
+those measured PSI records, not hardcoded:
+
+```text
+days:   2026-12-02  2026-12-03  2026-12-04
+alerts: true        true        true
+```
 
 The alert evidence is in [`logs/monitoring.jsonl`](logs/monitoring.jsonl), and
 the structured summary in [`results/drift_simulation.json`](results/drift_simulation.json).
+
+**Live monitoring limitation:** the API records per-request telemetry (hash,
+mean, standard deviation, histogram), but it does **not** aggregate requests
+into windows or invoke `DriftMonitor` online. PSI evaluation is a separate,
+reproducible batch pipeline over saved windows. Continuous live drift alerting
+is therefore not claimed.
 
 PSI formula:
 
@@ -400,5 +420,8 @@ triggered because the branch was not pushed. To produce both required runs:
   performed and Labs 1–9 were not modified.
 - PSI monitors the input pixel distribution only. It cannot detect concept drift
   or accuracy loss without labels.
+- No continuous live drift alerting: the API writes request-level telemetry and
+  `DriftMonitor` is run by the separate drift-evaluation script, not by an
+  in-process window aggregator or scheduler.
 - Load-test numbers are from one Apple M2 machine and one 20-second run per
   level; they are indicative, not a capacity guarantee.

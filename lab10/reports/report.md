@@ -203,7 +203,7 @@ Command:
 Measured result:
 
 ```text
-43 passed, 2 warnings in 2.38s
+43 passed, 2 warnings
 ```
 
 The two warnings are third-party deprecations from Starlette's form parser and
@@ -224,8 +224,8 @@ not polluted.
 ### 4.2 Regression protocol
 
 - Dataset: official Fashion-MNIST **test** split (`train=False`).
-- Selection: indices `0…999`, deterministic, documented, seed 42. The test
-  split is never used for training, so there is no leakage.
+- Selection: fixed indices `0…999`; the selection is deterministic and not
+  random. The test split is never used for training, so there is no leakage.
 - Evaluation: batch inference, `argmax` of the same logits used by the service.
 - Threshold: `0.9016 − 0.02 = 0.8816`.
 
@@ -278,11 +278,13 @@ Total: 27,449 requests, 0 failures. These are the actual local outcomes; the
 100-user level did not overwhelm the machine, though latency rose sharply and
 throughput saturated around 580 RPS.
 
-The non-monotonic 1→10 user p50 (9 ms → 5 ms) is explained by the Locust wait
-time: a single virtual user waits 10–50 ms between requests, so its 20-second
-window contains fewer samples and includes idle gaps in the reported
-end-to-end turn-around; at 10 users the connection pool stays warmer. Locust's
-CSV rounds percentiles to whole milliseconds.
+The non-monotonic 1→10 user p50 (9 ms → 5 ms) is an **observation**, not a
+measured causal effect. Plausible but unverified hypotheses include connection
+or thread-pool warm-up, CPU scheduling, operating-system noise and short-run
+sampling variability. This experiment did not instrument those factors, so
+none is asserted as the cause. Locust's `wait_time` controls request pacing and
+is not part of the measured HTTP response time; it is not offered as an
+explanation. CSV percentiles are rounded to whole milliseconds.
 
 ### 5.3 Comparison with Lab 9 offline inference
 
@@ -367,6 +369,12 @@ Design choices:
 - The committed `logs/requests.jsonl` contains three real requests produced by
   the running service; load-test logs are written to a separate ignored file.
 
+**Live monitoring scope:** the API writes request-level telemetry only. It does
+not aggregate incoming requests into windows and does not invoke `DriftMonitor`
+on live traffic. PSI evaluation is performed by the separate, reproducible
+`simulate_drift.py` batch pipeline over saved/simulated 500-image windows.
+Continuous online drift alerting is therefore not claimed or implemented.
+
 ---
 
 ## 8. Drift detection and simulation
@@ -398,29 +406,36 @@ division by zero and keeps PSI finite. Alert when `PSI > 0.2`.
 ### 8.2 Simulation
 
 `scripts/simulate_drift.py` reads the first 500 official test images and
-evaluates three windows. It does not modify the dataset or checkpoint.
+evaluates one unmodified baseline window plus three distinct shifted windows.
+It does not modify the dataset or checkpoint.
 
-| Window | Mean | PSI | Alert |
-| --- | ---: | ---: | --- |
-| Unmodified test images | 0.0257 | 0.0019 | No |
-| Brightness shift `+0.5` | 0.5257 | 10.2020 | **Yes** |
-| Contrast reduction `×0.5` | −0.1681 | 11.6347 | **Yes** |
+| Window | Mean | Std | PSI | Alert |
+| --- | ---: | ---: | ---: | --- |
+| Unmodified test images | 0.025676 | 1.011050 | 0.001915 | No |
+| Brightness shift `+0.5` | 0.525676 | 1.011050 | 10.202007 | **Yes** |
+| Contrast reduction `×0.5` | 0.012838 | 0.505525 | 11.634745 | **Yes** |
+| Brightness shift `−0.5`, clipped to range | −0.311491 | 0.880082 | 10.255182 | **Yes** |
 
-The in-distribution window is far below threshold; both shifted windows are far
-above it. The large PSI is expected: a global +0.5 shift moves most of the mass
+The in-distribution window is far below threshold; all three shifted windows
+are far above it. The contrast mean is `0.012838`. The large PSI values are
+expected: global brightness and contrast changes move most of the pixel mass
 across histogram bins.
 
-Alert evidence (`logs/monitoring.jsonl`, three records):
+Alert evidence (`logs/monitoring.jsonl`, four records):
 
 ```text
-in_distribution         psi=0.001915 alert=False
-brightness_shift_+0.5   psi=10.202007 alert=True
-contrast_reduction_x0.5 psi=11.634745 alert=True
+in_distribution                psi=0.001915 alert=False
+brightness_shift_+0.5          psi=10.202007 alert=True
+contrast_reduction_x0.5        psi=11.634745 alert=True
+brightness_shift_-0.5_clipped  psi=10.255182 alert=True
 ```
 
-A separate simulated three-day sequence records three consecutive alert days
-and evaluates the retraining rule to `true`, while keeping
-`automatic_retraining=false`.
+The three-day sequence uses the three shifted windows on 2–4 December 2026:
+`alerts=[True, True, True]`. These flags are derived directly from the recorded
+PSI evaluations (`observed_psi=[10.202007, 11.634745, 10.255182]`), not
+hardcoded. The retraining rule evaluates to `true`, while
+`automatic_retraining=false` and `requires_human_approval=true`. The unmodified
+baseline is deliberately excluded from the consecutive-day sequence.
 
 ---
 
@@ -512,6 +527,9 @@ would make CI and local environments bit-for-bit closer.
 - **Single process, no auth, no rate limiting, no TLS.** Suitable for a course
   prototype; not production-safe.
 - **PSI is input-only.** It does not measure accuracy or concept drift.
+- **No continuous live drift alerting.** The API emits request-level telemetry,
+  but window aggregation and PSI evaluation are performed by the separate batch
+  script; there is no in-process or scheduled live monitor.
 - **Accuracy policy needs labels.** No automated labelling pipeline exists.
 - **Load results are single-run.** One 20-second run per level on one M2 laptop;
   no confidence intervals, no multi-host scaling.

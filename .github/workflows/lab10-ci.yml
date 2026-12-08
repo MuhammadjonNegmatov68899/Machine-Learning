@@ -54,7 +54,7 @@ jobs:
         run: python -m pytest lab10/tests -v --durations=10
 
       - name: Demonstrate intentional CI failure
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate_failure }}
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.simulate_failure == 'true' }}
         run: |
           echo "::error::Intentional failure requested through workflow_dispatch input simulate_failure=true"
           echo "The Lab 10 tests above passed; this step exists only to demonstrate a failing CI run."

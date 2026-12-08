@@ -1,9 +1,11 @@
 """Simulate input drift and demonstrate PSI-based alerting.
 
 The script never modifies the Fashion-MNIST files or the model checkpoint. It
-reads 500 official test images, evaluates the unchanged window, then applies a
-brightness shift and a contrast reduction, writes monitoring JSONL events, and
-stores a structured summary under ``lab10/results/``.
+reads 500 official test images, evaluates the unchanged window, then applies
+three distinct shifted windows (brightness increase, contrast reduction and
+brightness decrease), writes monitoring JSONL events, and stores a structured
+summary under ``lab10/results/``. The three-day retraining decision is derived
+from those recorded PSI evaluations, never hardcoded.
 """
 
 from __future__ import annotations
@@ -89,8 +91,23 @@ def main() -> None:
         "Normalized pixel values multiplied by 0.5 (simulated contrast loss).",
         (BASE_DATE + timedelta(days=2)).isoformat(),
     )
+    negative_brightness_shift = _scenario(
+        monitor,
+        "brightness_shift_-0.5_clipped",
+        np.clip(images - 0.5, -1.0, 3.0),
+        "Normalized pixel values shifted by -0.5 and clipped to the serving range "
+        "(simulated sensor darkening with saturation).",
+        (BASE_DATE + timedelta(days=3)).isoformat(),
+    )
 
-    daily_alerts = [True, True, True]
+    scenarios = [
+        in_distribution,
+        brightness_shift,
+        contrast_reduction,
+        negative_brightness_shift,
+    ]
+    drift_scenarios = [brightness_shift, contrast_reduction, negative_brightness_shift]
+    daily_alerts = [bool(scenario["alert"]) for scenario in drift_scenarios]
     consecutive_trigger = consecutive_alert_days(daily_alerts, DRIFT_CONSECUTIVE_DAYS)
     accuracy_drop_threshold = LAB08_REFERENCE_ACCURACY * (1.0 - ACCURACY_DROP_ALERT)
 
@@ -114,22 +131,29 @@ def main() -> None:
         "test_label_distribution": {
             str(int(label)): int((labels == label).sum()) for label in np.unique(labels)
         },
-        "scenarios": [in_distribution, brightness_shift, contrast_reduction],
+        "scenarios": scenarios,
         "alerts_detected": [
-            scenario["window_id"]
-            for scenario in (in_distribution, brightness_shift, contrast_reduction)
-            if scenario["alert"]
+            scenario["window_id"] for scenario in scenarios if scenario["alert"]
         ],
         "daily_alert_sequence": {
             "days": [
-                (BASE_DATE + timedelta(days=offset)).date().isoformat() for offset in range(3)
+                (BASE_DATE + timedelta(days=offset)).date().isoformat()
+                for offset in (1, 2, 3)
             ],
+            "source_windows": [scenario["window_id"] for scenario in drift_scenarios],
+            "observed_psi": [scenario["psi"] for scenario in drift_scenarios],
             "alerts": daily_alerts,
+            "alerts_derived_from_records": True,
+            "consecutive_alert_days": consecutive_trigger,
             "required_consecutive_days": DRIFT_CONSECUTIVE_DAYS,
             "retraining_recommended": consecutive_trigger,
             "automatic_retraining": False,
             "requires_human_approval": True,
-            "comment": "Three simulated consecutive days with PSI above threshold.",
+            "comment": (
+                "The three consecutive alert flags are derived from the measured PSI "
+                "records for the brightness increase, contrast reduction and brightness "
+                "decrease windows; the unmodified baseline is not part of this sequence."
+            ),
         },
         "accuracy_drop_policy": {
             "interpretation": "relative drop from the verified Lab 8 baseline accuracy",
@@ -149,12 +173,15 @@ def main() -> None:
         json.dump(summary, handle, indent=2)
 
     print(f"Reference: mean={reference.pixel_mean:.4f} std={reference.pixel_std:.4f}")
-    for scenario in (in_distribution, brightness_shift, contrast_reduction):
+    for scenario in scenarios:
         print(
-            f"{scenario['window_id']:<28} PSI={scenario['psi']:.4f} "
-            f"threshold={scenario['threshold']:.2f} alert={scenario['alert']}"
+            f"{scenario['window_id']:<30} mean={scenario['input_mean']: .6f} "
+            f"PSI={scenario['psi']:.4f} threshold={scenario['threshold']:.2f} "
+            f"alert={scenario['alert']}"
         )
     print(f"Alerts detected: {summary['alerts_detected']}")
+    print(f"Daily alerts derived from records: {daily_alerts}")
+    print(f"Consecutive three-day trigger: {consecutive_trigger}")
     print(f"Wrote {SIMULATION_RESULT}")
     print(f"Wrote {MONITORING_LOG}")
 

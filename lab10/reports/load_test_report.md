@@ -15,6 +15,8 @@
 | 50 | 10799 | 0 | 0.0 | 567.9028 | 54.0 | 80.0 | 99.0 |
 | 100 | 11100 | 0 | 0.0 | 583.73 | 120.0 | 180.0 | 210.0 |
 
+The 1-user p50 (9.0 ms) is higher than the 10-user p50 (5.0 ms). This is reported as an observation, not a measured causal effect. Possible causes include connection/thread-pool warm-up, CPU scheduling, operating-system noise and short-run sampling variability; this run did not instrument them. Locust `wait_time` controls request pacing and is not part of the measured HTTP response time.
+
 ## Comparison with offline Lab 9 inference
 
 | Measurement | p50 (ms) | p95 (ms) | p99 (ms) |
