@@ -1,0 +1,12 @@
+# Lab 9 — Benchmarking and Acceleration Concepts
+# Minimum set of packages required to run lab09/scripts/run_all.py
+# and lab09/tests/. Versions match the environment recorded in
+# lab09/results/environment.json; the superset lives in the root requirements.txt.
+
+torch==2.3.1
+torchvision==0.18.1
+onnxruntime==1.18.0
+numpy==1.26.4
+matplotlib==3.9.0
+codecarbon==2.4.2
+pytest==8.2.2

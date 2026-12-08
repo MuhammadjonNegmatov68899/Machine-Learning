@@ -66,7 +66,10 @@ def run_task7(warmup: int = 10, repetitions: int = 100, seed: int = 42) -> dict:
     pt_stats = summarize_latencies(pt_ms, batch_size=1)
     ort_stats = summarize_latencies(ort_ms, batch_size=1)
 
-    # Check if difference exceeds run-to-run variation (using pooled std / Cohen's d & Welch's t)
+    # Compare the observed mean difference against run-to-run variation.
+    # This is a descriptive effect size (Cohen's d) plus a simple magnitude check,
+    # NOT a hypothesis test: the two timing samples are not independent (same process,
+    # same machine, sequential runs), so a Welch's t-test would violate its assumptions.
     diff_mean_ms = pt_stats["mean_ms"] - ort_stats["mean_ms"]
     pooled_std = float(np.sqrt((pt_stats["std_ms"] ** 2 + ort_stats["std_ms"] ** 2) / 2.0))
     cohens_d = abs(diff_mean_ms) / pooled_std if pooled_std > 0 else 0.0
