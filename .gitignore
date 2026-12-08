@@ -8,10 +8,16 @@ ENV/
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+
+# Assistant workspace metadata
+.gigatool/
+.multitool/
 
 # Operating system files
 .DS_Store
 Thumbs.db
+__MACOSX/
 
 # IDE configuration
 .vscode/

@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-08T14:41:33.339396+00:00",
+  "model_id": "baseline_fp32_baselinecnn",
+  "host": "http://127.0.0.1:64445",
+  "duration_seconds_per_level": 20,
+  "concurrency_levels": [
+    1,
+    10,
+    50,
+    100
+  ],
+  "spawn_rates": {
+    "1": 1,
+    "10": 5,
+    "50": 10,
+    "100": 20
+  },
+  "server_startup_seconds": 1.6967,
+  "levels": [
+    {
+      "users": 1,
+      "spawn_rate": 1,
+      "duration_seconds": 20,
+      "requests": 440,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "requests_per_second": 23.113,
+      "p50_ms": 9.0,
+      "p95_ms": 11.0,
+      "p99_ms": 13.0,
+      "average_ms": 9.0225,
+      "max_ms": 28.5246
+    },
+    {
+      "users": 10,
+      "spawn_rate": 5,
+      "duration_seconds": 20,
+      "requests": 5110,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "requests_per_second": 268.8326,
+      "p50_ms": 5.0,
+      "p95_ms": 11.0,
+      "p99_ms": 20.0,
+      "average_ms": 5.8071,
+      "max_ms": 59.5785
+    },
+    {
+      "users": 50,
+      "spawn_rate": 10,
+      "duration_seconds": 20,
+      "requests": 10799,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "requests_per_second": 567.9028,
+      "p50_ms": 54.0,
+      "p95_ms": 80.0,
+      "p99_ms": 99.0,
+      "average_ms": 48.0084,
+      "max_ms": 116.4635
+    },
+    {
+      "users": 100,
+      "spawn_rate": 20,
+      "duration_seconds": 20,
+      "requests": 11100,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "requests_per_second": 583.73,
+      "p50_ms": 120.0,
+      "p95_ms": 180.0,
+      "p99_ms": 210.0,
+      "average_ms": 121.3312,
+      "max_ms": 266.5564
+    }
+  ],
+  "all_levels_completed": true,
+  "total_requests": 27449,
+  "total_failures": 0,
+  "offline_reference": {
+    "source": "lab09/results/task7_runtime_comparison.json",
+    "pytorch_p50_ms": 1.1478959349915385,
+    "pytorch_p95_ms": 1.3366764411330223,
+    "pytorch_p99_ms": 1.5050244692247368,
+    "note": "Offline single-process inference; excludes HTTP, JSON and validation overhead."
+  },
+  "notes": [
+    "One uvicorn process; no reverse proxy or external load balancer.",
+    "Torch intra-op threads set to 1; uvicorn uses the Starlette thread pool for sync endpoints.",
+    "Latency includes HTTP, JSON serialization, Pydantic validation, inference and request logging."
+  ]
+}
