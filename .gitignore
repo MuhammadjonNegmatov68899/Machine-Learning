@@ -8,6 +8,10 @@ ENV/
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+
+# Assistant workspace metadata
+.gigatool/
 
 # Operating system files
 .DS_Store

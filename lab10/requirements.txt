@@ -1,0 +1,18 @@
+# Lab 10 — Deployment & MLOps dependencies.
+# Matches the Python 3.11.8 environment already used by Labs 7-9 (CPU-only).
+# Use the PyTorch CPU wheel on CI to avoid pulling CUDA runtime libraries.
+
+fastapi==0.111.0
+uvicorn==0.30.1
+pydantic==2.13.5
+
+numpy==1.26.4
+torch==2.3.1
+torchvision==0.18.1
+
+locust==2.28.0
+requests==2.32.3
+matplotlib==3.9.0
+
+pytest==8.2.2
+httpx==0.27.0

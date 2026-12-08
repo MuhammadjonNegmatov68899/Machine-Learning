@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+
+# Generated load-test byproducts. Aggregated evidence lives in
+# results/load_test_results.csv and results/load_test_summary.json.
+results/locust_payloads.json
+results/load_test_requests.jsonl
+results/load_test_monitoring.jsonl
+results/locust_*.csv
+results/locust_*.log
+results/uvicorn_load_test.log
