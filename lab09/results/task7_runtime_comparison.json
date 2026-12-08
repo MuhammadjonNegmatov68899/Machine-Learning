@@ -1,0 +1,35 @@
+{
+  "pytorch": {
+    "p50_ms": 1.1478959349915385,
+    "p95_ms": 1.3366764411330223,
+    "p99_ms": 1.5050244692247368,
+    "mean_ms": 1.1581762426067144,
+    "std_ms": 0.09622820606446995,
+    "min_ms": 1.0125419357791543,
+    "max_ms": 1.6394159756600857,
+    "throughput_sps": 863.4264485941223
+  },
+  "onnxruntime": {
+    "p50_ms": 3.4959795302711427,
+    "p95_ms": 7.327070506289601,
+    "p99_ms": 10.167829842539504,
+    "mean_ms": 3.949513741536066,
+    "std_ms": 1.5655023653703282,
+    "min_ms": 2.3565420415252447,
+    "max_ms": 10.332457954064012,
+    "throughput_sps": 253.19572621896353
+  },
+  "numerical_agreement": {
+    "max_abs_diff": 1.9073486328125e-06,
+    "allclose_rtol1e4_atol1e5": true
+  },
+  "comparison": {
+    "mean_diff_ms_pt_minus_ort": -2.7913374989293516,
+    "pooled_std_ms": 1.1090666173910562,
+    "cohens_d": 2.516834836752757,
+    "exceeds_run_to_run_variation": true
+  },
+  "ort_providers": [
+    "CPUExecutionProvider"
+  ]
+}

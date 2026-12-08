@@ -1,0 +1,64 @@
+{
+  "matmul": [
+    {
+      "n": 128,
+      "repetitions": 100,
+      "mean_ms": 0.0054741185158491135,
+      "p50_ms": 0.005416921339929104,
+      "p95_ms": 0.006124959327280521,
+      "achieved_gflops_mean": 766.206282866604,
+      "achieved_gflops_p50": 774.2966413566004,
+      "arithmetic_intensity_flop_per_byte": 21.333333333333332
+    },
+    {
+      "n": 256,
+      "repetitions": 100,
+      "mean_ms": 0.02940209349617362,
+      "p50_ms": 0.030271010473370552,
+      "p95_ms": 0.03105231444351375,
+      "achieved_gflops_mean": 1141.225947205656,
+      "achieved_gflops_p50": 1108.4675230619698,
+      "arithmetic_intensity_flop_per_byte": 42.666666666666664
+    },
+    {
+      "n": 512,
+      "repetitions": 100,
+      "mean_ms": 0.20180166000500321,
+      "p50_ms": 0.19418750889599323,
+      "p95_ms": 0.2066667831968516,
+      "achieved_gflops_mean": 1330.1944889518984,
+      "achieved_gflops_p50": 1382.3518182303576,
+      "arithmetic_intensity_flop_per_byte": 85.33333333333333
+    },
+    {
+      "n": 1024,
+      "repetitions": 100,
+      "mean_ms": 1.6449187695980072,
+      "p50_ms": 1.5841255080886185,
+      "p95_ms": 2.0208350906614214,
+      "achieved_gflops_mean": 1305.5256512908609,
+      "achieved_gflops_p50": 1355.627213269939,
+      "arithmetic_intensity_flop_per_byte": 170.66666666666666
+    },
+    {
+      "n": 2048,
+      "repetitions": 100,
+      "mean_ms": 15.454395816195756,
+      "p50_ms": 15.326520486269146,
+      "p95_ms": 16.19211391080171,
+      "achieved_gflops_mean": 1111.6493577831104,
+      "achieved_gflops_p50": 1120.9242958564046,
+      "arithmetic_intensity_flop_per_byte": 341.3333333333333
+    }
+  ],
+  "elementwise_add": {
+    "N": 10000000,
+    "repetitions": 100,
+    "mean_ms": 2.1189587109256536,
+    "p50_ms": 2.041999949142337,
+    "p95_ms": 2.610443427693099,
+    "achieved_gbps_mean": 56.631589554465066,
+    "achieved_gbps_p50": 58.76591723246681,
+    "arithmetic_intensity_flop_per_byte": 0.08333333333333333
+  }
+}
